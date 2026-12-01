@@ -1,1 +1,113 @@
-index.html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icy Blues | Music and Production</title>
+<meta name="description" content="Explore music by Icy Blues, including You and Me, History and Truth, and read about the artist’s production journey.">
+<style>
+:root{color-scheme:dark;--bg:#090f19;--panel:#111c2b;--ink:#f3f7ff;--muted:#b9c8db;--ice:#9cddff;--line:#35475e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--ice);text-underline-offset:.23em}a:hover{text-decoration-thickness:.15em}
+:focus-visible{outline:3px solid #ffd98b;outline-offset:5px}.shell{width:min(1100px,calc(100% - 3rem));margin:auto}
+.skip{position:absolute;top:.5rem;left:1rem;transform:translateY(-200%);padding:.75rem;background:var(--bg);z-index:4}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}header .shell,footer .shell{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.brand{font-weight:850;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}nav a{color:var(--ink);font-weight:650}
+.hero{background:radial-gradient(ellipse at 76% 40%,#233e60 0,transparent 70%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:clamp(2rem,7vw,7rem);padding:clamp(3rem,9vw,8rem) 0}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:600;line-height:.98;letter-spacing:-.045em}h1{font-size:clamp(4.35rem,13vw,9rem)}h2{font-size:clamp(2.5rem,7vw,4.75rem)}
+.hero-copy p{margin:1rem 0 1.6rem;color:var(--muted);font-size:clamp(1.1rem,3vw,1.45rem)}
+.cta{display:inline-block;background:var(--ice);color:#071523;padding:.7rem 1.1rem;font-weight:750;text-decoration:none}.cta:hover{text-decoration:underline}
+figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);box-shadow:0 18px 55px #0008}
+figcaption{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;padding-top:1rem}figcaption strong{font-size:1.2rem}.platforms{display:flex;gap:.8rem;flex-wrap:wrap}
+.music,.about{padding:clamp(2.7rem,7vw,6rem) 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.search label{display:block;font-weight:650;margin-bottom:.3rem}.search input{font:inherit;color:inherit;background:var(--panel);border:1px solid #71839b;padding:.55rem .75rem;border-radius:.25rem;max-width:80vw}
+.tracks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:1rem;padding:0;margin:0}
+.track{display:flex;gap:1rem;align-items:center;background:var(--panel);border:1px solid var(--line);padding:1rem;min-height:7rem}.track[hidden],[hidden]{display:none!important}
+.track img{width:4.75rem;height:4.75rem;object-fit:cover;border-radius:.2rem}.track h3{font-size:1.05rem;line-height:1.25;margin:.1rem 0 .35rem}.track span{color:var(--muted);font-size:.9rem}
+.about{border-top:1px solid var(--line);background:#101a28}.about .shell{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem}.about p{max-width:59ch;font-size:1.14rem}.about a{display:inline-block;margin-top:1rem}
+footer{border-top:1px solid var(--line);color:var(--muted)}#no-match{padding:1rem 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.hero-grid,.about .shell{grid-template-columns:1fr}figure{max-width:27rem}.shell{width:calc(100% - 2rem)}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="shell"><a class="brand" href="#top">Icy Blues</a>
+<nav aria-label="Main"><a href="#music">Music</a><a href="#about">About</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="artist"><div class="shell hero-grid">
+<div class="hero-copy"><h1 id="artist">Icy Blues</h1><p>Music and production</p><a class="cta" href="#music">Explore the music</a></div>
+<figure><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/f4/ec/0af4ec89-1be4-a024-25bb-bb0b684463ff/199231979275.png/800x800bb.jpg" alt="Cover art for You and me" width="800" height="800" fetchpriority="high">
+<figcaption><strong>You and me</strong><div class="platforms"><a href="https://www.youtube.com/watch?v=EV0x5fhgVnM" aria-label="Watch You and me on YouTube">YouTube</a><a href="https://music.apple.com/us/album/you-and-me/1808733482?i=1808733483" aria-label="Listen to You and me on Apple Music">Apple Music</a></div></figcaption></figure>
+</div></section>
+<section class="shell music" id="music" aria-labelledby="music-title">
+<div class="section-head"><h2 id="music-title">Music</h2><div class="search" hidden><label for="song-search">Search songs</label>
+<input id="song-search" type="search" autocomplete="off" aria-controls="track-list"></div></div>
+<p class="sr-only" id="search-status" role="status"></p><p id="no-match" hidden>No songs match that search.</p>
+<ul class="tracks" id="track-list"><li class="track" data-year="2025">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/f4/ec/0af4ec89-1be4-a024-25bb-bb0b684463ff/199231979275.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2025</span><h3>You and me</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=EV0x5fhgVnM" aria-label="Watch You and me on YouTube">YouTube</a><a href="https://music.apple.com/us/album/you-and-me/1808733482?i=1808733483" aria-label="Listen to You and me on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2025">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/36/77/c23677db-00b1-0077-d44e-9fd5bd64974a/199633160875-copy-1b84708f.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2025</span><h3>History</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=L2jrNzsSRfE" aria-label="Watch History on YouTube">YouTube</a><a href="https://music.apple.com/us/album/history/1834551487?i=1834551488" aria-label="Listen to History on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2026">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d1/a7/70/d1a77028-870d-e7da-94b0-cee49b4c07f5/827425747965-copy-b0e7f00b.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2026</span><h3>Truth</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=VTzpJAFhoiU" aria-label="Watch Truth on YouTube">YouTube</a><a href="https://music.apple.com/us/album/truth/6775671217?i=6775671218" aria-label="Listen to Truth on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2026">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ae/00/99/ae0099da-65d8-c501-9e95-ba5bc4e5860a/822299964326-copy-b975a272.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2026</span><h3>Welcome to the battlefield</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=TNXHAzbgX8w" aria-label="Watch Welcome to the battlefield on YouTube">YouTube</a><a href="https://music.apple.com/us/album/welcome-to-the-battlefield/1894088910?i=1894088911" aria-label="Listen to Welcome to the battlefield on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2025">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/7f/71/d57f719c-24f8-77bd-5c50-b24f1e60cb5a/199231746051.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2025</span><h3>Right, where your heart is</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=G1j25J3CE2o" aria-label="Watch Right, where your heart is on YouTube">YouTube</a><a href="https://music.apple.com/us/album/right-where-your-heart-is/1805963974?i=1805963975" aria-label="Listen to Right, where your heart is on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2026">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9e/13/d0/9e13d01b-f8af-0d75-e6d2-6d435fb69b55/199976737161.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2026</span><h3>Perfect one</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=9YdFwYiXbBI" aria-label="Watch Perfect one on YouTube">YouTube</a><a href="https://music.apple.com/us/album/perfect-one/1874934351?i=1874934352" aria-label="Listen to Perfect one on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2026">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/97/e4/c1/97e4c105-91ba-a858-bdee-5164e5e516ea/827425121338-copy-ef95291a.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2026</span><h3>Girl. Of. My. Dreams</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=ZerT1ewLNC4" aria-label="Watch Girl. Of. My. Dreams on YouTube">YouTube</a><a href="https://music.apple.com/us/album/girl-of-my-dreams/1895390290?i=6763590609" aria-label="Listen to Girl. Of. My. Dreams on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2025">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/71/9b/a2719bed-b325-a11e-72fc-7c723459a875/199479782453-copy-32f38387.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2025</span><h3>Won’t apologize</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=8q8x835Eu3k" aria-label="Watch Won’t apologize on YouTube">YouTube</a><a href="https://music.apple.com/us/album/wont-apologize/1830119318?i=1830119319" aria-label="Listen to Won’t apologize on Apple Music">Apple Music</a></div></div>
+</li>
+<li class="track" data-year="2026">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/d8/08/aad808a5-9c41-9cd9-f4f0-2b361d6da0c4/199976737154.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
+  <div class="track-text"><span>2026</span><h3>Satisfied</h3>
+  <div class="platforms"><a href="https://www.youtube.com/watch?v=AYAc6mi1zY8" aria-label="Watch Satisfied on YouTube">YouTube</a><a href="https://music.apple.com/us/album/satisfied/1874934195?i=1874934196" aria-label="Listen to Satisfied on Apple Music">Apple Music</a></div></div>
+</li></ul></section>
+<section class="about" id="about" aria-labelledby="about-title"><div class="shell">
+<h2 id="about-title">Behind the music</h2><div><p>I make music as Icy Blues. Learning production has changed the way I listen to my own songs. I pay closer attention to what a beat leaves open for the vocal, where the arrangement needs room and what changes when I strip a track back. I’m still learning through each release, from the first idea to the decisions that shape the finished recording. The songs here give you a place to hear that work as it develops.</p>
+<a href="https://music.apple.com/us/artist/icy-blues/1805963719">Icy Blues on Apple Music</a></div>
+</div></section></main>
+<footer><div class="shell"><span>Icy Blues</span><a href="#top">Back to top</a></div></footer>
+<script>
+const search = document.querySelector('#song-search');
+const searchArea = search.closest('.search');
+const tracks = [...document.querySelectorAll('.track')];
+searchArea.hidden = false;
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  let count = 0;
+  for (const track of tracks) {
+    const title = track.querySelector('h3').textContent.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    track.hidden = !title.includes(query);
+    if (!track.hidden) count++;
+  }
+  document.querySelector('#no-match').hidden = count > 0;
+  document.querySelector('#search-status').textContent = `${count} ${count === 1 ? 'song' : 'songs'} shown.`;
+});
+</script></body></html>
