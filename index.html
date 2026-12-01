@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Icy Blues | Music and Production</title>
-<meta name="description" content="Explore music by Icy Blues, including You and Me, History and Truth, and read about the artist’s production journey.">
+<title>Icy Blues | Artist, Producer and Accessibility Builder</title>
+<meta name="description" content="Meet Icy Blues, a songwriter, producer and accessibility builder. Explore the songs, the recording process and the technology behind the work.">
 <style>
 :root{color-scheme:dark;--bg:#090f19;--panel:#111c2b;--ink:#f3f7ff;--muted:#b9c8db;--ice:#9cddff;--line:#35475e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
@@ -28,18 +28,40 @@ figcaption{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;
 .about{border-top:1px solid var(--line);background:#101a28}.about .shell{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem}.about p{max-width:59ch;font-size:1.14rem}.about a{display:inline-block;margin-top:1rem}
 footer{border-top:1px solid var(--line);color:var(--muted)}#no-match{padding:1rem 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){.hero-grid,.about .shell{grid-template-columns:1fr}figure{max-width:27rem}.shell{width:calc(100% - 2rem)}}
+
+.story p+p,.profile-grid p+p{margin-top:1rem}
+.about h2,.profile-grid h2{font-size:clamp(2.4rem,5vw,4rem)}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding-top:clamp(2.7rem,7vw,6rem)}
+.profile-grid article{background:var(--panel);border:1px solid var(--line);padding:clamp(1.25rem,4vw,2.25rem)}
+.profile-grid h2{margin-bottom:1rem}.profile-grid p{color:var(--ink);max-width:62ch}
+.artist-link{margin-top:1.4rem}
+@media(max-width:700px){.profile-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="shell"><a class="brand" href="#top">Icy Blues</a>
-<nav aria-label="Main"><a href="#music">Music</a><a href="#about">About</a></nav></div></header>
+<nav aria-label="Main"><a href="#about">My story</a><a href="#production">Production</a><a href="#technology">Technology</a><a href="#music">Music</a></nav></div></header>
 <main id="main">
 <section class="hero" aria-labelledby="artist"><div class="shell hero-grid">
-<div class="hero-copy"><h1 id="artist">Icy Blues</h1><p>Music and production</p><a class="cta" href="#music">Explore the music</a></div>
+<div class="hero-copy"><h1 id="artist">Icy Blues</h1><p>Songwriter, producer and accessibility builder.</p><a class="cta" href="#about">Read my story</a></div>
 <figure><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/f4/ec/0af4ec89-1be4-a024-25bb-bb0b684463ff/199231979275.png/800x800bb.jpg" alt="Cover art for You and me" width="800" height="800" fetchpriority="high">
 <figcaption><strong>You and me</strong><div class="platforms"><a href="https://www.youtube.com/watch?v=EV0x5fhgVnM" aria-label="Watch You and me on YouTube">YouTube</a><a href="https://music.apple.com/us/album/you-and-me/1808733482?i=1808733483" aria-label="Listen to You and me on Apple Music">Apple Music</a></div></figcaption></figure>
 </div></section>
+<section class="about" id="about" aria-labelledby="about-title"><div class="shell">
+<h2 id="about-title">My story</h2><div class="story">
+<p>I’m Icy Blues. I started making music because I wanted to write lyrics that sounded like something only I would say. In high school I earned national songwriting medals, and I started producing on an iPhone 7. What I needed to begin was simple: a guitar, a place to sit and enough time to think. That’s still the part I care about most. If a line feels honest when I sing it with just the guitar, I’ve got something I can build on.</p>
+<p>I’ve produced whole albums on an iPhone. That experience shaped how I make decisions in the studio and how I think about technology. I want to know whether a tool lets me hear what I need to hear, make the change I want and finish the job myself. That question matters just as much when I’m testing a screen reader as it does when I’m recording a vocal.</p>
+</div></div></section>
+<section class="shell profile-grid" aria-label="Production and technology">
+<article id="production" aria-labelledby="production-title"><h2 id="production-title">In the studio</h2>
+<p>I write mostly with guitar and vocals, and I like a recording to keep some of the feel of a live performance. I work with GarageBand on mobile and explore REAPER on the desktop. I listen to what the tools actually do. If a noise gate in GarageBand leaves me with a cleaner vocal, that’s the version I want to hear back. I also want to be able to audition an edit before committing to it. Those small decisions matter more to me than how long the feature list is.</p>
+</article>
+<article id="technology" aria-labelledby="technology-title"><h2 id="technology-title">How I build</h2>
+<p>I work hands-on with Windows, Linux and Python, and I use screen readers and keyboard workflows to test what software lets me do independently. I’ve worked with virtual machines and rebuilt a Windows installer to get it running on an iMac. I’ve also experimented with speech add-ons for NVDA and designed audio cues for a helicopter simulator prototype. Those projects taught me to pay attention to details like whether speech keeps up when I move quickly and whether a sound tells me which way I’ve turned.</p>
+<p>Paradox Accessible is where I bring that work together. I care about whether someone can use a tool from beginning to end: find the control, understand what happened, fix a mistake and keep going. I want to make things I’d use myself.</p>
+</article>
+</section>
 <section class="shell music" id="music" aria-labelledby="music-title">
 <div class="section-head"><h2 id="music-title">Music</h2><div class="search" hidden><label for="song-search">Search songs</label>
 <input id="song-search" type="search" autocomplete="off" aria-controls="track-list"></div></div>
@@ -88,11 +110,8 @@ footer{border-top:1px solid var(--line);color:var(--muted)}#no-match{padding:1re
   <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/aa/d8/08/aad808a5-9c41-9cd9-f4f0-2b361d6da0c4/199976737154.png/400x400bb.jpg" alt="" width="400" height="400" loading="lazy">
   <div class="track-text"><span>2026</span><h3>Satisfied</h3>
   <div class="platforms"><a href="https://www.youtube.com/watch?v=AYAc6mi1zY8" aria-label="Watch Satisfied on YouTube">YouTube</a><a href="https://music.apple.com/us/album/satisfied/1874934195?i=1874934196" aria-label="Listen to Satisfied on Apple Music">Apple Music</a></div></div>
-</li></ul></section>
-<section class="about" id="about" aria-labelledby="about-title"><div class="shell">
-<h2 id="about-title">Behind the music</h2><div><p>I make music as Icy Blues. Learning production has changed the way I listen to my own songs. I pay closer attention to what a beat leaves open for the vocal, where the arrangement needs room and what changes when I strip a track back. I’m still learning through each release, from the first idea to the decisions that shape the finished recording. The songs here give you a place to hear that work as it develops.</p>
-<a href="https://music.apple.com/us/artist/icy-blues/1805963719">Icy Blues on Apple Music</a></div>
-</div></section></main>
+</li></ul><p class="artist-link"><a href="https://music.apple.com/us/artist/icy-blues/1805963719">Full Icy Blues catalog on Apple Music</a></p></section>
+</main>
 <footer><div class="shell"><span>Icy Blues</span><a href="#top">Back to top</a></div></footer>
 <script>
 const search = document.querySelector('#song-search');
